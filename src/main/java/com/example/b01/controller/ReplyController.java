@@ -10,10 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +39,34 @@ public class ReplyController {
         }
         Map<String, Long> resultMap = new HashMap<>();
 
+        Long rno = replyService.register(replyDTO);
+        resultMap.put("rno",rno);
+
 //        resultMap.put("rno",111L);
+        return resultMap;
+    }
+    @Operation(description = "GET 방식으로 특정 댓글 조회")
+    @GetMapping("/{rno}")
+    public ReplyDTO getReplyDTO (@PathVariable("rno") Long rno){ //ULR 경로에 있는 값을 변수로 바인딩
+        ReplyDTO replyDTO = replyService.read(rno);
+        return replyDTO;
+         }
+    @Operation(description =  "DELETE 방식으로 특정 댓글 삭제")
+    @DeleteMapping("/{rno}")
+    public Map<String,Long> remove( @PathVariable("rno") Long rno ){
+        replyService.remove(rno);
+        Map<String, Long> resultMap = new HashMap<>();
+        resultMap.put("rno", rno);
+        return resultMap;
+    }
+    @Operation(description = "PUT 방식으로 댓글 처리")
+    @PutMapping(value = "/{rno}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public Map<String,Long> remove( @PathVariable("rno") Long rno,
+                                    @RequestBody ReplyDTO replyDTO ){
+        replyDTO.setRno(rno); //번호를 일치시킴
+        replyService.modify(replyDTO);
+        Map<String, Long> resultMap = new HashMap<>();
+        resultMap.put("rno", rno);
         return resultMap;
     }
 }
