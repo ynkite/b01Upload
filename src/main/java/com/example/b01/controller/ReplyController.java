@@ -1,7 +1,7 @@
 package com.example.b01.controller;
 
-
 import com.example.b01.dto.ReplyDTO;
+import com.example.b01.service.ReplyService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,24 +22,27 @@ import java.util.Map;
 @RequestMapping("/replies")
 @Log4j2
 @RequiredArgsConstructor
-
 public class ReplyController {
+    private final ReplyService replyService;
     @Operation(summary = "POST 방식으로 댓글 등록")
-    @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE)
-//    public ResponseEntity<Map<String,Long>> register(@RequestBody ReplyDTO
-//                                                             replyDTO){
+    @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE) // consumes = ... (JSON 데이터만 받는다는 의미)
+
+//    public ResponseEntity<Map<String,Long>> register(@RequestBody ReplyDTO replyDTO){
 //        log.info(replyDTO);
 //        Map<String, Long> resultMap = Map.of("rno", 111L);
 //        return ResponseEntity.ok(resultMap);
 //    }
-    public Map<String,Long> register(@Valid @RequestBody ReplyDTO replyDTO,
+
+    public Map<String,Long> register(
+            @Valid @RequestBody ReplyDTO replyDTO,
             BindingResult bindingResult)throws BindException {
         log.info(replyDTO);
         if(bindingResult.hasErrors()){
             throw new BindException(bindingResult);
         }
         Map<String, Long> resultMap = new HashMap<>();
-        resultMap.put("rno",111L);
+
+//        resultMap.put("rno",111L);
         return resultMap;
     }
 }

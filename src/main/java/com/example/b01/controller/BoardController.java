@@ -2,6 +2,7 @@ package com.example.b01.controller;
 
 
 import com.example.b01.dto.BoardDTO;
+import com.example.b01.dto.BoardListReplyCountDTO;
 import com.example.b01.dto.PageRequestDTO;
 import com.example.b01.dto.PageResponseDTO;
 import com.example.b01.service.BoardService;
@@ -25,10 +26,13 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class BoardController {
     private final BoardService boardService;
 
+
     @Operation
     @GetMapping("/list")
     public void list(PageRequestDTO pageRequestDTO, Model model){
-        PageResponseDTO<BoardDTO> responseDTO = boardService.list(pageRequestDTO);
+//        PageResponseDTO<BoardDTO> responseDTO = boardService.list(pageRequestDTO);
+        PageResponseDTO<BoardListReplyCountDTO> responseDTO =
+                boardService.listWithReplyCount(pageRequestDTO);
         log.info(responseDTO);
         model.addAttribute("responseDTO", responseDTO);
     }
@@ -40,7 +44,7 @@ public class BoardController {
 
     @PostMapping("/register")
     public String registerPost(@Valid BoardDTO boardDTO, BindingResult bindingResult,
-                             RedirectAttributes redirectAttributes) {
+                               RedirectAttributes redirectAttributes) {
         log.info("board POST register.........");
         if(bindingResult.hasErrors()) {
             redirectAttributes.addFlashAttribute("errors",
@@ -53,7 +57,7 @@ public class BoardController {
         return "redirect:/board/list";
     }
 
-//    @GetMapping("/read")
+    //    @GetMapping("/read")
     @GetMapping({"/read", "/modify"})
     public void read(Long bno, PageRequestDTO pageRequestDTO, Model model) {
         BoardDTO boardDTO = boardService.readOne(bno);

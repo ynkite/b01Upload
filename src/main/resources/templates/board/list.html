@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/basic.html}">
 
 <div layout:fragment="content">
-<!--   <h1>Board List</h1>-->
+   <!--   <h1>Board List</h1>-->
    <div class="row mt-3">
       <form action="/board/list" method="get">
          <div class="col">
@@ -50,11 +51,13 @@
                   <tr th:each="dto:${responseDTO.dtoList}"  >
                      <th scope="row">[[${dto.bno}]]</th>
                      <td>
-<!--                        [[${dto.title}]]-->
+                        <!--                        [[${dto.title}]]-->
                         <a th:href="|@{/board/read(bno = ${dto.bno})}&${link}|"> [[${dto.title}]]</a>
+                        <span class="badge progress-bar-success" style="background-color : #0a53be">
+                                    [[${dto.replyCount}]]</span>
                      </td>
                      <td>[[${dto.writer}]]</td>
-<!--                     <td>[[${dto.regDate}]]</td>-->
+                     <!--                     <td>[[${dto.regDate}]]</td>-->
                      <td>[[${#temporals.format(dto.regDate, 'yyyy-MM-dd')}]]</td>
                   </tr>
                   </tbody>
@@ -91,7 +94,7 @@
             </div>
             <div class="modal-footer">
                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-<!--               <button type="button" class="btn btn-primary">Save changes</button>-->
+               <!--               <button type="button" class="btn btn-primary">Save changes</button>-->
             </div>
          </div>
       </div>
@@ -100,34 +103,34 @@
 
 
 <script layout:fragment="script" th:inline="javascript">
-    console.log("script......")
-    document.querySelector(".pagination").addEventListener("click", function (e) {
-       e.preventDefault()
-       e.stopPropagation()
-       const target = e.target
-       if(target.tagName !== 'A') {
-          return
-       }
-       const num = target.getAttribute("data-num")
-       const formObj = document.querySelector("form")
-       formObj.innerHTML += `<input type='hidden' name='page' value='${num}'>`
-       formObj.submit();
-    },false)
+   console.log("script......")
+   document.querySelector(".pagination").addEventListener("click", function (e) {
+      e.preventDefault()
+      e.stopPropagation()
+      const target = e.target
+      if(target.tagName !== 'A') {
+         return
+      }
+      const num = target.getAttribute("data-num")
+      const formObj = document.querySelector("form")
+      formObj.innerHTML += `<input type='hidden' name='page' value='${num}'>`
+      formObj.submit();
+   },false)
 
 
-    document.querySelector(".clearBtn").addEventListener("click", function (e){
-       e.preventDefault()
-       e.stopPropagation()
-       self.location ='/board/list'
-    },false)
+   document.querySelector(".clearBtn").addEventListener("click", function (e){
+      e.preventDefault()
+      e.stopPropagation()
+      self.location ='/board/list'
+   },false)
 
-// show modal
-    const result = [[${result}]]
-    // if (result){
-    //    alert(result)
-    // }
-    const modal = new bootstrap.Modal(document.querySelector(".modal"))
-    if (result){
-       modal.show()
-    }
+   // show modal
+   const result = [[${result}]]
+   // if (result){
+   //    alert(result)
+   // }
+   const modal = new bootstrap.Modal(document.querySelector(".modal"))
+   if (result){
+      modal.show()
+   }
 </script>
