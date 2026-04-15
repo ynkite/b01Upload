@@ -1,5 +1,7 @@
 package com.example.b01.controller;
 
+import com.example.b01.dto.PageRequestDTO;
+import com.example.b01.dto.PageResponseDTO;
 import com.example.b01.dto.ReplyDTO;
 import com.example.b01.service.ReplyService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -45,6 +47,16 @@ public class ReplyController {
 //        resultMap.put("rno",111L);
         return resultMap;
     }
+
+    @Operation(description = "GET 방식으로 특정 게시물의 댓글 목록")
+    @GetMapping(value = "/list/{bno}")
+    public PageResponseDTO<ReplyDTO> getList(@PathVariable("bno") Long bno,
+                                             PageRequestDTO pageRequestDTO){
+        PageResponseDTO<ReplyDTO> responseDTO = replyService.getListOfBoard(bno,pageRequestDTO);
+        return responseDTO;
+    }
+
+
     @Operation(description = "GET 방식으로 특정 댓글 조회")
     @GetMapping("/{rno}")
     public ReplyDTO getReplyDTO (@PathVariable("rno") Long rno){ //ULR 경로에 있는 값을 변수로 바인딩
