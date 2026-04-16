@@ -3,6 +3,9 @@ package com.example.b01.domain;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 
 @Entity
 @Getter
@@ -24,6 +27,10 @@ public class Board extends BaseEntity {
 
     @Column(length = 50, nullable = false)
     private String writer;
+
+    @OneToMany(mappedBy = "board") // BoardImage 테이블의 board
+    @Builder.Default
+    private Set<BoardImage> imageSet = new HashSet<>();
 
     public void change(String title, String content) {
         this.title =title;
