@@ -2,6 +2,7 @@ package com.example.b01.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.BatchSize;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -28,12 +29,29 @@ public class Board extends BaseEntity {
     @Column(length = 50, nullable = false)
     private String writer;
 
-    @OneToMany(mappedBy = "board") // BoardImage 테이블의 board
+    @OneToMany(mappedBy = "board",
+                cascade = {CascadeType.ALL},
+                fetch = FetchType.LAZY,
+                orphanRemoval = true) // BoardImage 테이블의 board
     @Builder.Default
+    @BatchSize(size = 20)
     private Set<BoardImage> imageSet = new HashSet<>();
 
     public void change(String title, String content) {
         this.title =title;
         this.content = content;
+    }
+    public void addImage(String uuid, String fileName) {
+        BoardImage boardImage = BoardImage.builder()
+                .uuid(uuid)
+                .fileName(fileName)
+                .board(this)
+                .ord(imageSet.size())
+                .build();
+        imageSet.add(boardImage);
+    }
+    public void clearImages() {
+        imageSet.forEach(boardImage -> boardImage.changeBoard(null));
+        this.imageSet.clear();
     }
 }
