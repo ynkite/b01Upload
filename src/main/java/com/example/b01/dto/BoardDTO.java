@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
+
 @Data
 @Builder
 @AllArgsConstructor
@@ -20,7 +22,11 @@ public class BoardDTO {
     private String title;
     @NotEmpty
     private String content;
+    @NotEmpty
     private String writer;
+
+    private List<String> fileNames;
+
     private LocalDateTime regDate;
     private LocalDateTime modDate;
 }
