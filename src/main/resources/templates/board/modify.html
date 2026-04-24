@@ -134,13 +134,13 @@
     }, false)
 
 
-    document.querySelector(".removeBtn").addEventListener("click", function(e){
-        e.preventDefault()
-        e.stopPropagation()
-        formObj.action = `/board/remove`
-        formObj.method ='post'
-        formObj.submit()
-    }, false)
+    // document.querySelector(".removeBtn").addEventListener("click", function(e){
+    //     e.preventDefault()
+    //     e.stopPropagation()
+    //     formObj.action = `/board/remove`
+    //     formObj.method ='post'
+    //     formObj.submit()
+    // }, false)
 
     document.querySelector(".listBtn").addEventListener("click", function(e){
         e.preventDefault()
@@ -254,12 +254,43 @@
             const imgLink = uploadFile.getAttribute("data-src")
             str += `<input type='hidden' name='fileNames' value="${imgLink}">`
         }
-        target.innerHTML = str;
+        target.innerHTML += str;
     }
     function callRemoveFiles() {
         removeFileList.forEach( ({uuid , fileName}) => {
             removeFileToServer({uuid, fileName})
         })
+    }
+
+    document.querySelector(".removeBtn").addEventListener("click", function(e){
+        e.preventDefault()
+        e.stopPropagation()
+        //화면에 보이는 파일들을 form 태그에 추가
+        appendFileData()
+        // 화면에서 안 보이도록 처리된 파일들을 form 태그에 추가
+        appendNotShownData()
+        formObj.action = `/board/remove`
+        formObj.method ='post'
+        formObj.submit() // 테스트 이후에 주석 해제
+    }, false)
+
+    // 삭제할 파일들의 정보를 숨겨진 입력 필드로 추가하는 함수
+    function appendNotShownData() {
+        // 삭제할 파일이 없다면 함수 종료
+        if (removeFileList.length == 0) {
+            return;
+        }
+        // 숨겨진 데이터 입력 영역 가져오기
+        const target = document.querySelector(".uploadHidden");
+        let str = '';
+        // 삭제할 파일 리스트를 순회하면서 숨겨진 입력 필드를 추가
+        for (let i = 0; i< removeFileList.length; i++) {
+            const { uuid, fileName } = removeFileList[i];
+            // 파일 정보  (UUID + 피일명)을 숨겨진 입력 요소로 추가
+            str += `<input type ='hidden' name='fileNames' value="${uuid}_${fileName}">`;
+        }
+        // 생성된 숨겨진 입력 필드를 target 영역에 추가
+        target.innerHTML += str;
     }
 </script>
 
